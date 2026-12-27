@@ -49,7 +49,6 @@ def test_step(model: torch.nn.Module,
             X = batch["pointcloud"]
             y = batch["category"]
 
-            #GPT correction
             X = X.transpose(1, 2)
 
             X, y = X.float().to(device), y.long().view(-1).to(device)

@@ -91,7 +91,6 @@ class TNet1(nn.Module):
             self.f5 = nn.Linear(512,256)
             self.f6 = nn.Linear(256, 9)
 
-            # GPT correction
             nn.init.zeros_(self.f6.weight)
             nn.init.zeros_(self.f6.bias)
 
@@ -118,7 +117,6 @@ class TNet1(nn.Module):
             x = self.f5(x)
             x = self.f6(x)
 
-            # GPT correction
             identity = torch.eye(3, device=x.device, dtype=x.dtype).reshape(1, 9)
             x = x + identity
 
@@ -146,7 +144,6 @@ class TNet2(nn.Module):
             self.f5 = nn.Linear(512,256)
             self.f6 = nn.Linear(256, 4096)
 
-            # GPT correction
             nn.init.zeros_(self.f6.weight)
             nn.init.zeros_(self.f6.bias)
 
@@ -173,7 +170,6 @@ class TNet2(nn.Module):
             x = self.f5(x)
             x = self.f6(x)
 
-            # GPT correction
             identity = torch.eye(64, device=x.device, dtype=x.dtype).reshape(1, 4096)
             x = x + identity
 

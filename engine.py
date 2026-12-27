@@ -32,7 +32,6 @@ def train_step(model : torch.nn.Module,
         X = batch["pointcloud"]
         y = batch["category"]
 
-        #GPT correction        
         X = X.transpose(1, 2)
 
         X, y = X.float().to(device), y.long().view(-1).to(device)   ## CHECK
@@ -84,7 +83,6 @@ def valid_step(model : torch.nn.Module,
             X = batch["pointcloud"]
             y = batch["category"]
 
-            #GPT correction
             X = X.transpose(1, 2)
 
             X, y = X.float().to(device), y.long().view(-1).to(device)
@@ -132,14 +130,12 @@ def train(model: torch.nn.Module,
         gamma=0.5
     )
     writer = SummaryWriter(log_dir=str(Path(run_dir) / "tensorboard"))
-    # ChatGPT's code
     sample_batch = next(iter(train_dataloader))
     sample_X = sample_batch["pointcloud"]
     # [B, N, C] -> [B, C, N]
     sample_X = sample_X.transpose(1, 2)
     sample_X = sample_X.float().to(device)
     model.eval()
-    ## END
     writer.add_graph(model=model, input_to_model=sample_X)
     for epoch in range(epochs):
         train_loss, train_acc = train_step(model = model,
